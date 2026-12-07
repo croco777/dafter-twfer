@@ -1,0 +1,49 @@
+{
+  "entities": {
+    "BookletState": {
+      "title": "BookletState",
+      "description": "The persistent booklet state representing user goals, challenges, and savings records.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "The unique ID of the user who owns this booklet." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "The server timestamp when the state was last updated." },
+        "personalData": { "type": "object" },
+        "daySavings30": { "type": "array" },
+        "weekSavings7": { "type": "array" },
+        "coins": { "type": "array" },
+        "safeParts": { "type": "array" },
+        "keySuccessParts": { "type": "array" },
+        "targetRings": { "type": "array" },
+        "tenSteps": { "type": "array" },
+        "twentySteps": { "type": "array" },
+        "fiftySteps": { "type": "array" },
+        "chooseAmounts": { "type": "array" },
+        "expenses": { "type": "array" },
+        "avoidableExpenses": { "type": "array" },
+        "noExtraSpendWeek": { "type": "array" },
+        "smartPurchaseAnswers": { "type": "array" },
+        "shoppingList": { "type": "array" },
+        "savingLog": { "type": "array" },
+        "monthlySummary": { "type": "array" },
+        "bestMonth": { "type": "object" },
+        "biggestAchievement": { "type": "object" },
+        "firstAchievement": { "type": "object" },
+        "badges": { "type": "array" },
+        "fiveSlots": { "type": "array" },
+        "speedChallenge": { "type": "object" },
+        "rewards": { "type": "array" },
+        "learnedThings": { "type": "array" },
+        "changedThings": { "type": "string" },
+        "nextGoal": { "type": "string" },
+        "customGoals": { "type": "object" }
+      },
+      "required": ["userId", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/booklet_states/{userId}": {
+      "schema": "BookletState",
+      "description": "Stores the interactive booklet saving progress for each user."
+    }
+  }
+}

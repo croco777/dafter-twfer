@@ -1,0 +1,6 @@
+{
+  "name": "دفتر التوفير",
+  "description": "دفتر توفير عربي تفاعلي فاخر لمساعدتك على الادخار وتحقيق أحلامك المالية خطوة بخطوة.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
