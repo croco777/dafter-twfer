@@ -12,35 +12,60 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
       - name: Setup Java
-        uses: actions/setup-java@v5
+        uses: actions/setup-java@v4
         with:
           distribution: temurin
           java-version: '17'
 
-      - name: Setup Gradle
-        uses: gradle/actions/setup-gradle@v4
+      - name: Install project dependencies
+        run: npm install
 
-      - name: Create Debug Keystore
+      - name: Install Capacitor
         run: |
-          keytool -genkeypair -v \
-            -keystore debug.keystore \
-            -storepass android \
-            -alias androiddebugkey \
-            -keypass android \
-            -keyalg RSA \
-            -keysize 2048 \
-            -validity 10000 \
-            -dname "CN=Android Debug,O=Android,C=US"
+          npm install @capacitor/core@7 @capacitor/cli@7 @capacitor/android@7 @capacitor/assets@3
 
-      - name: Build APK
+      - name: Create Capacitor configuration
         run: |
-          ls -la
-          chmod +x ./gradlew
+          cat > capacitor.config.json <<'EOF'
+          {
+            "appId": "com.crocoalex.savings",
+            "appName": "دفتر التوفير",
+            "webDir": "dist"
+          }
+          EOF
+
+      - name: Build web app
+        run: npm run build
+
+      - name: Prepare app icon
+        run: |
+          mkdir -p resources
+          cp public/pwa-512x512.png resources/icon.png
+
+      - name: Create Android project
+        run: npx cap add android
+
+      - name: Generate app icons
+        run: npx capacitor-assets generate --android
+
+      - name: Sync Android
+        run: npx cap sync android
+
+      - name: Build Debug APK
+        run: |
+          cd android
+          chmod +x gradlew
           ./gradlew --no-daemon assembleDebug
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
-          name: Android-APK
-          path: app/build/outputs/apk/debug/app-debug.apk
+          name: Daftar-AlTawfeer-APK
+          path: android/app/build/outputs/apk/debug/app-debug.apk
+          if-no-files-found: error
