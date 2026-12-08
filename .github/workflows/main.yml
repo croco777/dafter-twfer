@@ -12,6 +12,12 @@ jobs:
       - name: Checkout source
         uses: actions/checkout@v4
 
+      - name: Show project files
+        run: |
+          pwd
+          ls -la
+          find . -name gradlew -type f
+
       - name: Setup Java
         uses: actions/setup-java@v5
         with:
@@ -35,11 +41,19 @@ jobs:
 
       - name: Build Debug APK
         run: |
-          chmod +x gradlew
+          GRADLEW=$(find . -type f -name gradlew -print -quit)
+
+          if [ -z "$GRADLEW" ]; then
+            echo "Gradle wrapper not found"
+            exit 1
+          fi
+
+          chmod +x "$GRADLEW"
+          cd "$(dirname "$GRADLEW")"
           ./gradlew assembleDebug
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
           name: Android-APK
-          path: app/build/outputs/apk/debug/app-debug.apk
+          path: '**/build/outputs/apk/debug/*.apk'
